@@ -425,11 +425,6 @@ git_remote_exists() {
 }
 
 git_verify_file_not_changed_since_root_commit() {
-	if [ ! -d .git ]; then
-		echo "Error: not inside a Git repository."
-		return 1
-	fi
-
 	local root_commit
 	root_commit="$(git rev-list --max-parents=0 HEAD)"
 

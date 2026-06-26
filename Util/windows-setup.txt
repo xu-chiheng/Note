@@ -1,4 +1,4 @@
-# Windows 10 Standard Installation and Initial Configuration Procedure
+Windows 10 Standard Installation and Initial Configuration Procedure
 
 Install Windows 10 using an official Microsoft Windows 10 ISO image.
 
@@ -8,91 +8,89 @@ Boot the system into the WinPE (WePE Toolbox) environment.
 
 Delete all partitions on the target system disk to ensure that the disk is completely unallocated.
 
-**Warning:** This operation will permanently erase all data on the target disk. Back up any important data beforehand.
+Warning: This operation will permanently erase all data on the target disk. Back up any important data beforehand.
 
-Use the virtual CD/DVD drive included with WinPE (WePE Toolbox) to mount the Windows 10 ISO image, then run **setup.exe** to start the Windows Setup program.
+Use the virtual CD/DVD drive included with WinPE (WePE Toolbox) to mount the Windows 10 ISO image, then run setup.exe to start the Windows Setup program.
 
-During the installation process, create a temporary local user account named **user**.
+During the installation process, create a temporary local user account named user.
 
-After signing in with the **user** account, enable the built-in **Administrator** account. Open **Command Prompt** with administrative privileges and execute the following command:
+After signing in with the user account, enable the built-in Administrator account. Open Command Prompt with administrative privileges and execute the following command:
 
-```
 net user administrator /active:yes
-```
 
-Sign out, log in with the **Administrator** account, and delete the temporary **user** account.
+Sign out, sign in with the Administrator account, and delete the temporary user account.
 
-Relocate the **Documents** folder to **D:\Documents** and the **Downloads** folder to **D:\Downloads**.
+Relocate the Documents folder to D:\Documents and the Downloads folder to D:\Downloads.
 
-Enable the following desktop icons: **Control Panel**, **This PC**, and **Command Prompt**.
+Enable the following desktop icons: Control Panel, This PC, and Command Prompt.
 
-Install the NVIDIA graphics driver, then configure the following settings: display resolution to **3840 × 2160**, display scaling to **100%**, and system volume to **20%**.
+Install the NVIDIA graphics driver, then configure the display resolution to 3840 × 2160, display scaling to 100%, and system volume to 20%.
 
-In **Mouse Settings**, set the pointer speed to the maximum under **Pointer Options**, and set **Vertical scrolling** to **15 lines at a time**.
+In Mouse Settings, set the pointer speed to the maximum under Pointer Options, and set Vertical scrolling to 15 lines at a time.
 
 Configure the multi-monitor layout. To reduce accidental cursor movement onto secondary displays, position the monitors on either side of the primary display slightly below it (lower-left and lower-right).
 
-Install the wireless network adapter driver and connect to a Wi-Fi network. In **Network Connections**, disable all network adapters except the wireless adapter, leaving only one wireless adapter enabled.
+Install the wireless network adapter driver and connect to a Wi-Fi network. In Network Connections, disable all network adapters except the wireless adapter, leaving only one wireless adapter enabled.
 
-Connect only to the router's dedicated **5 GHz** wireless network (SSID). Do not connect to a combined **2.4 GHz / 5 GHz** SSID (Band Steering), as Windows may reconnect to the 2.4 GHz band after resuming from sleep, resulting in reduced network performance.
+Connect only to the router's dedicated 5 GHz wireless network (SSID). Do not connect to a combined 2.4 GHz / 5 GHz SSID (Band Steering), as Windows may reconnect to the 2.4 GHz band after resuming from sleep, resulting in reduced network performance.
 
-Disable **Real-time protection** in **Windows Security → Virus & threat protection**.
+Disable Real-time protection in Windows Security → Virus & threat protection.
 
-Activate Windows 10 using **KMSoffline** (or the **Windows 10 Digital Activation** feature of KMS).
+Activate Windows 10 using KMSoffline (or the Windows 10 Digital Activation feature of KMS).
 
-Install **WeChat Input Method**. Remove **Microsoft Pinyin**. In **Language Preferences**, add **English (United States)** and set the default keyboard layout to **US Keyboard**.
+Install WeChat Input Method. Remove Microsoft Pinyin. In Language Preferences, add English (United States) and set the default keyboard layout to US Keyboard.
 
-Install the **Monaco** font.
+Install the Monaco font.
 
-Install the following software and create desktop shortcuts for each application: **WinRAR**, **UltraISO**, **Source Insight 3.5/4.0**, **Notepad++**, **Visual Studio Code**, **HashCheck Shell Extension**, **Google Chrome**, **Microsoft Edge**, **Adobe Acrobat Reader**, **WinDjView**, and **VLC media player**.
+Install the following software and create desktop shortcuts for each application: WinRAR, UltraISO, Source Insight 3.5/4.0, Notepad++, Visual Studio Code, HashCheck Shell Extension, Google Chrome, Microsoft Edge, Adobe Acrobat Reader, WinDjView, and VLC media player.
 
-Set the default browser zoom level to **200%**. After restoring the system from a GHOST image, adjust the zoom level as needed. Chrome and Edge will preserve the zoom setting for each website.
+Set the default browser zoom level to 200%. After restoring the system from a GHOST image, adjust the zoom level as needed. Chrome and Edge preserve the zoom setting for each website.
 
-Associate all **.txt** files with **Notepad++** as the default application.
+Associate all .txt files with Notepad++ as the default application.
 
-Set the Windows sound scheme to **No Sounds**.
+Set the Windows sound scheme to No Sounds.
 
 Disable all system notifications.
 
-In **System Properties → Advanced → Performance**, select **Adjust for best appearance**, then clear the **Animate windows when minimizing and maximizing** option.
+In System Properties → Advanced → Performance, select Adjust for best appearance, then clear the Animate windows when minimizing and maximizing option.
 
-Add **D:** to the exclusion list in **Windows Security → Virus & threat protection → Exclusions**.
+Add D:\ to the exclusion list in Windows Security → Virus & threat protection → Exclusions.
 
-Configure **File Explorer** settings according to personal preferences.
+Configure File Explorer settings according to personal preferences.
 
-Configure **Taskbar** settings according to personal preferences.
+Configure Taskbar settings according to personal preferences.
 
-Optionally, rename the computer to **Xu-Chiheng**.
+Optionally, rename the computer to Xu-Chiheng.
 
-In **Power Options**, disable hibernation and automatic display turn-off. Under **Processor power management**, change **Minimum processor state** from the default **5%** to **100%**.
+In Power Options, disable hibernation and automatic display turn-off. Under Processor power management, change Minimum processor state from the default 5% to 100%.
 
-Create a desktop shortcut for **v2rayN**, launch it, and configure it to start automatically with Windows.
+Create a desktop shortcut for v2rayN, launch it, and configure it to start automatically with Windows.
 
-Create a desktop shortcut for **Beyond Compare**.
+Create a desktop shortcut for Beyond Compare.
 
-Configure the following environment variables: **CYGWIN_DIR**, **MSYS2_DIR**, **VS_DIR**, **HOME**, and **DATA_DIR**.
+Configure the following environment variables: CYGWIN_DIR, MSYS2_DIR, VS_DIR, HOME, and DATA_DIR.
 
-Before enabling **Hyper-V**, ensure that CPU hardware virtualization (**Intel VT-x** or **AMD-V**) is enabled in the BIOS/UEFI firmware.
+Before enabling Hyper-V, ensure that CPU hardware virtualization (Intel VT-x or AMD-V) is enabled in the BIOS/UEFI firmware.
 
-In **Control Panel → Programs and Features → Turn Windows features on or off**, disable **Internet Explorer 11** and enable **Hyper-V**.
+In Control Panel → Programs and Features → Turn Windows features on or off, disable Internet Explorer 11 and enable Hyper-V.
 
-Install **WinPE (WePE Toolbox)** to add a boot menu that allows selecting either **Windows 10** or **WinPE** during system startup.
+Install WinPE (WePE Toolbox) to add a boot menu that allows selecting either Windows 10 or WinPE during system startup.
 
-Install **360 Total Security**. Repeatedly run **System Checkup**, **Malware Scan**, **PC Cleanup**, **System Repair**, and **Optimization** until no further optimization items remain.
+Install 360 Total Security. Repeatedly run System Checkup, Malware Scan, PC Cleanup, System Repair, and Optimization until no further optimization items remain.
 
-Uninstall **360 Total Security**.
+Uninstall 360 Total Security.
 
-Restart into the WinPE (WePE Toolbox) environment, manually launch **Symantec GHOST**, and use **Local → Disk → To Image** to create a system image named **0.GHO**. The image should include the **EFI System Partition (ESP)**, **Microsoft Reserved Partition (MSR)**, and the **NTFS C:** system partition.
+Restart into the WinPE (WePE Toolbox) environment, manually launch Symantec GHOST, and use Local → Disk → To Image to create a system image named 0.GHO. The image should include the EFI System Partition (ESP), Microsoft Reserved Partition (MSR), and the NTFS C: system partition.
 
-After restarting into Windows 10, calculate the **SHA-512** checksum of **0.GHO**, and back up the image file to multiple storage devices, including external hard drives.
+After restarting into Windows 10, calculate the SHA-512 checksum of 0.GHO, and back up the image file to multiple storage devices, including external hard drives.
 
-Install **Microsoft Office 2019**, and activate it using **KMSoffline** (or **KMS → AAct Network → Office Activation**).
+Install Microsoft Office 2019 and activate it using KMSoffline (or KMS → AAct Network → Office Activation).
 
-Install the following software and create desktop shortcuts for each application: **FileZilla**, **WinSCP**, **Baidu Netdisk**, **Xunlei**, and **qBittorrent**.
+Install the following software and create desktop shortcuts for each application: FileZilla, WinSCP, Baidu Netdisk, Xunlei, and qBittorrent.
 
-Restart into the WinPE (WePE Toolbox) environment, manually launch **Symantec GHOST**, and use **Local → Disk → To Image** to create a second system image named **1.GHO**. The image should include the **EFI System Partition (ESP)**, **Microsoft Reserved Partition (MSR)**, and the **NTFS C:** system partition.
+Restart into the WinPE (WePE Toolbox) environment, manually launch Symantec GHOST, and use Local → Disk → To Image to create a second system image named 1.GHO. The image should include the EFI System Partition (ESP), Microsoft Reserved Partition (MSR), and the NTFS C: system partition.
 
-After restarting into Windows 10, calculate the **SHA-512** checksum of **1.GHO**, and back up the image file to multiple storage devices, including external hard drives.
+After restarting into Windows 10, calculate the SHA-512 checksum of 1.GHO, and back up the image file to multiple storage devices, including external hard drives.
 
 
 

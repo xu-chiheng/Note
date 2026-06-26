@@ -177,9 +177,6 @@ set_fastest_mirror_and_update() {
 						-e 's,^#\s*(baseurl=),\1,g' \
 						-e 's,^(metalink=),#\1,g' \
 						-e 's,https://download.example/pub/epel/,https://mirrors.ustc.edu.cn/epel/,g' \
-			&& find /etc/yum.repos.d -type f -name 'epel-cisco*' -print0 | xargs -0 sed -Ei \
-						-e 's,^(metalink=),#\1,g' \
-						-e 's,^(enabled=)1,\10,g' \
 			&& dnf -y update \
 			&& dnf -y upgrade
 			;;
@@ -334,6 +331,8 @@ install_google_chrome() {
 }
 
 install_openjdk() {
+	return
+
 	case "${OS_NAME}" in
 		Ubuntu | Debian )
 			# apt install -y default-jdk
@@ -489,6 +488,8 @@ EOF
 }
 
 install_samba() {
+	return
+
 	# CentOS 6.3下Samba服务器的安装与配置
 	# http://www.cnblogs.com/mchina/archive/2012/12/18/2816717.html
 	case "${OS_NAME}" in

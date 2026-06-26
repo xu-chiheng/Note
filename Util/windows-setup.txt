@@ -1,156 +1,157 @@
-Installing Windows 10 from an Official ISO Image
+# Windows 10 Standard Installation and Initial Configuration Procedure
 
-Remove all USB external hard drives before installation; otherwise, the Windows 10 installation process may fail.
+Install Windows 10 using an official Microsoft Windows 10 ISO image.
 
-Boot the system into the WinPE environment.
+Before starting the installation, disconnect all USB external hard drives and other unnecessary storage devices to prevent installation failures caused by disk detection issues.
 
-Delete all partitions on the target disk to ensure that the disk is completely clean.
-⚠️ This will erase all data on the disk.
+Boot the system into the WinPE (WePE Toolbox) environment.
 
-Use the virtual CD/DVD drive provided by WinPE to mount the Windows 10 ISO image file, then double-click setup.exe to start the installation program.
+Delete all partitions on the target system disk to ensure that the disk is completely unallocated.
 
-During installation, create a temporary user account named user.
+**Warning:** This operation will permanently erase all data on the target disk. Back up any important data beforehand.
 
-Log in using the user account and enable the Administrator account. Open Command Prompt, right-click and select Run as administrator, then execute:
+Use the virtual CD/DVD drive included with WinPE (WePE Toolbox) to mount the Windows 10 ISO image, then run **setup.exe** to start the Windows Setup program.
+
+During the installation process, create a temporary local user account named **user**.
+
+After signing in with the **user** account, enable the built-in **Administrator** account. Open **Command Prompt** with administrative privileges and execute the following command:
+
+```
+net user administrator /active:yes
+```
+
+Sign out, log in with the **Administrator** account, and delete the temporary **user** account.
+
+Relocate the **Documents** folder to **D:\Documents** and the **Downloads** folder to **D:\Downloads**.
+
+Enable the following desktop icons: **Control Panel**, **This PC**, and **Command Prompt**.
+
+Install the NVIDIA graphics driver, then configure the following settings: display resolution to **3840 × 2160**, display scaling to **100%**, and system volume to **20%**.
+
+In **Mouse Settings**, set the pointer speed to the maximum under **Pointer Options**, and set **Vertical scrolling** to **15 lines at a time**.
+
+Configure the multi-monitor layout. To reduce accidental cursor movement onto secondary displays, position the monitors on either side of the primary display slightly below it (lower-left and lower-right).
+
+Install the wireless network adapter driver and connect to a Wi-Fi network. In **Network Connections**, disable all network adapters except the wireless adapter, leaving only one wireless adapter enabled.
+
+Connect only to the router's dedicated **5 GHz** wireless network (SSID). Do not connect to a combined **2.4 GHz / 5 GHz** SSID (Band Steering), as Windows may reconnect to the 2.4 GHz band after resuming from sleep, resulting in reduced network performance.
+
+Disable **Real-time protection** in **Windows Security → Virus & threat protection**.
+
+Activate Windows 10 using **KMSoffline** (or the **Windows 10 Digital Activation** feature of KMS).
+
+Install **WeChat Input Method**. Remove **Microsoft Pinyin**. In **Language Preferences**, add **English (United States)** and set the default keyboard layout to **US Keyboard**.
+
+Install the **Monaco** font.
+
+Install the following software and create desktop shortcuts for each application: **WinRAR**, **UltraISO**, **Source Insight 3.5/4.0**, **Notepad++**, **Visual Studio Code**, **HashCheck Shell Extension**, **Google Chrome**, **Microsoft Edge**, **Adobe Acrobat Reader**, **WinDjView**, and **VLC media player**.
+
+Set the default browser zoom level to **200%**. After restoring the system from a GHOST image, adjust the zoom level as needed. Chrome and Edge will preserve the zoom setting for each website.
+
+Associate all **.txt** files with **Notepad++** as the default application.
+
+Set the Windows sound scheme to **No Sounds**.
+
+Disable all system notifications.
+
+In **System Properties → Advanced → Performance**, select **Adjust for best appearance**, then clear the **Animate windows when minimizing and maximizing** option.
+
+Add **D:** to the exclusion list in **Windows Security → Virus & threat protection → Exclusions**.
+
+Configure **File Explorer** settings according to personal preferences.
+
+Configure **Taskbar** settings according to personal preferences.
+
+Optionally, rename the computer to **Xu-Chiheng**.
+
+In **Power Options**, disable hibernation and automatic display turn-off. Under **Processor power management**, change **Minimum processor state** from the default **5%** to **100%**.
+
+Create a desktop shortcut for **v2rayN**, launch it, and configure it to start automatically with Windows.
+
+Create a desktop shortcut for **Beyond Compare**.
+
+Configure the following environment variables: **CYGWIN_DIR**, **MSYS2_DIR**, **VS_DIR**, **HOME**, and **DATA_DIR**.
+
+Before enabling **Hyper-V**, ensure that CPU hardware virtualization (**Intel VT-x** or **AMD-V**) is enabled in the BIOS/UEFI firmware.
+
+In **Control Panel → Programs and Features → Turn Windows features on or off**, disable **Internet Explorer 11** and enable **Hyper-V**.
+
+Install **WinPE (WePE Toolbox)** to add a boot menu that allows selecting either **Windows 10** or **WinPE** during system startup.
+
+Install **360 Total Security**. Repeatedly run **System Checkup**, **Malware Scan**, **PC Cleanup**, **System Repair**, and **Optimization** until no further optimization items remain.
+
+Uninstall **360 Total Security**.
+
+Restart into the WinPE (WePE Toolbox) environment, manually launch **Symantec GHOST**, and use **Local → Disk → To Image** to create a system image named **0.GHO**. The image should include the **EFI System Partition (ESP)**, **Microsoft Reserved Partition (MSR)**, and the **NTFS C:** system partition.
+
+After restarting into Windows 10, calculate the **SHA-512** checksum of **0.GHO**, and back up the image file to multiple storage devices, including external hard drives.
+
+Install **Microsoft Office 2019**, and activate it using **KMSoffline** (or **KMS → AAct Network → Office Activation**).
+
+Install the following software and create desktop shortcuts for each application: **FileZilla**, **WinSCP**, **Baidu Netdisk**, **Xunlei**, and **qBittorrent**.
+
+Restart into the WinPE (WePE Toolbox) environment, manually launch **Symantec GHOST**, and use **Local → Disk → To Image** to create a second system image named **1.GHO**. The image should include the **EFI System Partition (ESP)**, **Microsoft Reserved Partition (MSR)**, and the **NTFS C:** system partition.
+
+After restarting into Windows 10, calculate the **SHA-512** checksum of **1.GHO**, and back up the image file to multiple storage devices, including external hard drives.
+
+
+
+
+# Windows 10 标准安装与初始化配置流程
+
+使用 Microsoft 官方原版 Windows 10 ISO 镜像安装 Windows 10。
+
+开始安装前，请断开所有 USB 移动硬盘等外部存储设备，以避免 Windows 10 安装过程中因磁盘识别异常导致安装失败。
+
+启动系统进入 WinPE（微PE工具箱）环境。
+
+删除目标系统磁盘上的所有分区，确保磁盘处于未分配状态。
+
+**注意：** 此操作将永久删除磁盘上的全部数据，请提前完成数据备份。
+
+使用 WinPE（微PE工具箱）自带的虚拟光驱挂载 Windows 10 ISO 镜像文件，运行 setup.exe 启动 Windows 安装程序。
+
+安装过程中创建临时本地用户账户 user。
+
+使用 user 账户登录系统后，启用内置 Administrator 管理员账户。以管理员身份运行“命令提示符”，执行以下命令：
 
 net user administrator /active:yes
 
-Log in using the Administrator account and delete the temporary user account.
+注销当前账户，使用 Administrator 账户登录系统，并删除临时账户 user。
 
-Change the location of the Documents folder to D:\Documents, and the Downloads folder to D:\Downloads.
+将“文档”文件夹重定向至 D:\Documents，将“下载”文件夹重定向至 D:\Downloads。
 
-In Desktop Icon Settings, enable the following system icons: Control Panel, This PC, and Command Prompt.
+在“桌面图标设置”中启用以下系统图标：控制面板、此电脑、命令提示符。
 
-Install the NVIDIA GPU driver and the Realtek HD Audio driver. Set the display resolution to 3840×2160, set text scaling to 100%, and adjust the system volume to 20%.
+安装 NVIDIA 显卡驱动程序，并完成以下配置：显示分辨率设置为 3840 × 2160，显示缩放设置为 100%，系统音量设置为 20%。
 
-In Mouse Settings, set Pointer Options → Pointer speed to the maximum. Under Wheel → Vertical scrolling, set it to 15 lines at a time.
+在鼠标设置中，将“指针选项”中的指针移动速度调整至最高，将“滚轮”中的垂直滚动设置为“每次滚动 15 行”。
 
-In Display Settings, configure multiple monitors. Position the auxiliary displays on both sides of the primary display and align them to the lower-left or lower-right corner of the primary display to prevent the mouse cursor from frequently moving out of the main display unintentionally.
+配置多显示器布局。建议将位于主显示器两侧的辅助显示器放置于主显示器的左下角或右下角，以减少鼠标指针误移动至辅助显示器的情况。
 
-Install the wireless network adapter driver and connect to Wi-Fi. In Network Connections, disable all network adapters except the wireless adapter so that only one wireless interface remains active.
+安装无线网卡驱动程序并连接 Wi-Fi。在“网络连接”中禁用除无线网卡之外的所有网络适配器，仅保留无线网卡处于启用状态。
 
-Connect only to the router’s 5 GHz Wi-Fi network (SSID). Do not connect to mixed 5 GHz / 2.4 GHz networks, otherwise after waking from sleep the system may reconnect to the 2.4 GHz band, resulting in slower network speed.
-
-In Windows Security → Virus & threat protection, disable Real-time protection.
-
-Activate Windows 10 using KMSoffline (or the W10 Digital Activation function of KMS).
-
-Install Sogou Input Method and set the candidate count to 9. Remove Microsoft Pinyin Input Method. In language preferences, add English (United States) and set the default keyboard layout to English – US keyboard.
-
-Install the Monaco font.
-
-Install the following software and send their shortcuts to the desktop:
-
-WinRAR, UltraISO, Source Insight 3.5/4.0, Notepad++, VS Code, HashCheck Shell Extension, Google Chrome, Microsoft Edge, Acrobat Reader, WinDjView.
-
-Set the browser zoom level to 200%. After restoring from a GHOST image, the zoom level may be adjusted as needed; Chrome and Edge will remember the zoom setting for each website.
-
-Configure all .txt files to open with Notepad++ by default.
-
-Set the Sound Scheme to No Sounds.
-
-Disable all notifications in Notification Settings.
-
-In System Properties → Advanced → Performance, select Adjust for best appearance, and uncheck Animate windows when minimizing and maximizing.
-
-In Windows Security → Virus & threat protection → Exclusions, add the directory D:\.
-
-Adjust File Explorer settings according to personal preference.
-
-Adjust Taskbar settings according to personal preference.
-
-Optionally change the computer name to Xu-Chiheng.
-
-In Power Options, disable Sleep and disable Turn off display. Under Processor power management, set Minimum processor state to 100% (default is 5%).
-
-Send the v2rayN shortcut to the desktop, launch it, and configure it to start automatically at system startup.
-
-Send the Beyond Compare shortcut to the desktop.
-
-Configure the environment variables CYGWIN_DIR, MSYS2_DIR, VS_DIR, HOME, and DATA_DIR.
-
-During the initial installation, set HOME to E:\Note. This must be a real directory, not a symbolic link, to avoid contaminating %USERPROFILE% (C:\Users\Administrator).
-After restoring from a GHOST image, set HOME to %USERPROFILE%, and create a symbolic link:
-
-E:\Note → %USERPROFILE%
-
-Ensure that virtualization (Intel VT-x / AMD-V) is enabled in BIOS/UEFI before enabling Hyper-V.
-
-Open Control Panel → Programs and Features → Turn Windows features on or off, then disable Internet Explorer 11 and enable Hyper-V.
-
-Reboot into the WinPE environment and create a system backup using GHOST.
-
-After rebooting into Windows 10, calculate the SHA512 checksum of the GHOST image file and copy it to an external hard drive.
-
-Install Office 2019, and activate it using KMSoffline (or KMS AAct Network → Office Activation).
-
-Install the following software and send their shortcuts to the desktop:
-
-VLC media player, FileZilla, WinSCP, Baidu Netdisk, Thunder (Xunlei), qBittorrent.
-
-Install 360 Security Guard, and perform system checkup, virus scan, system repair, system optimization, and system cleanup.
-
-Uninstall 360 Security Guard.
-
-Reboot into the WinPE environment and create another system backup using GHOST.
-
-After rebooting into Windows 10, calculate the SHA512 checksum of the GHOST image file and copy it to an external hard drive.
-
-
-
-
-从 Windows 10 原版 ISO 镜像安装 Windows 10
-
-在开始安装前，移除所有 USB 移动硬盘设备，否则可能导致 Windows 10 安装过程失败。
-
-启动系统进入 WinPE 环境。
-
-删除目标系统硬盘上的所有分区，以确保磁盘处于干净状态。
-⚠️ 此操作将清除磁盘上的所有数据，请提前做好备份。
-
-使用 WinPE 自带的虚拟光驱挂载 Windows 10 ISO 镜像文件，双击 setup.exe 启动安装程序。
-
-在安装过程中创建临时用户账户 user。
-
-使用 user 账户登录系统后，启用 Administrator 账户。打开“命令提示符”，右键选择“以管理员身份运行”，在命令窗口中执行：
-
-net user administrator /active:yes
-
-使用 Administrator 账户登录系统，并删除临时账户 user。
-
-将“文档”文件夹位置修改为 D:\Documents，将“下载”文件夹位置修改为 D:\Downloads。
-
-在桌面图标设置中启用以下系统图标：控制面板、此电脑、命令提示符。
-
-安装 NVIDIA 显卡驱动和 Realtek 高清音频驱动；设置显示分辨率为 3840×2160，文本缩放比例为 100%；将系统音量调整至 20%。
-
-在鼠标设置中，将“指针选项 / 移动速度”调整至最高；在“滚轮 / 垂直滚动”中设置为“每次滚动 15 行”。
-
-在显示设置中配置多显示器布局。将主显示器两侧的辅助显示器位置调整至主显示器的左下角或右下角，以避免鼠标指针频繁意外移出主显示器。
-
-安装无线网卡驱动并连接 Wi-Fi。在“网络连接”中禁用除无线网卡以外的所有网卡，仅保留一个无线网卡。
-
-只连接路由器的 5 GHz 无线网络（SSID），不要连接 5 GHz / 2.4 GHz 混合网络，否则系统从休眠恢复后可能自动连接至 2.4 GHz 网络，导致网络速度下降。
+仅连接路由器提供的 5 GHz 独立无线网络（SSID），不要连接 2.4 GHz / 5 GHz 双频合一（Band Steering）网络，以避免系统从休眠恢复后自动切换至 2.4 GHz 网络，导致网络性能下降。
 
 在“Windows 安全中心 → 病毒和威胁防护”中关闭“实时保护”。
 
-使用 KMSoffline（或 KMS 的 W10 Digital Activation 功能）激活 Windows 10。
+使用 KMSoffline（或 KMS 的 Windows 10 Digital Activation 功能）激活 Windows 10。
 
-安装搜狗输入法，并将“候选项数”设置为 9。删除微软拼音输入法。在语言首选项中添加“英语（美国）”，并在键盘设置中将默认键盘设为“英语 - 美式键盘”。
+安装微信输入法，卸载 Microsoft 拼音输入法；在语言首选项中添加“英语（美国）”，并将默认键盘设置为“英语（美国）- 美式键盘”。
 
 安装 Monaco 字体。
 
-安装以下软件，并将快捷方式发送到桌面：WinRAR、UltraISO、Source Insight 3.5/4.0、Notepad++、VS Code、HashCheck Shell Extension、Google Chrome、Microsoft Edge、Acrobat Reader、WinDjView。
+安装以下软件，并将快捷方式发送至桌面：WinRAR、UltraISO、Source Insight 3.5/4.0、Notepad++、Visual Studio Code、HashCheck Shell Extension、Google Chrome、Microsoft Edge、Adobe Acrobat Reader、WinDjView、VLC media player。
 
-将浏览器缩放比例设置为 200%。从 GHOST 恢复系统后，可根据需要调整缩放比例；Chrome 和 Edge 会记住每个网站的缩放设置。
+将浏览器默认缩放比例设置为 200%。系统通过 GHOST 恢复后，可根据实际需要重新调整缩放比例；Chrome 与 Edge 会分别保存各网站的缩放设置。
 
-将所有 .txt 文件的默认打开程序设置为 Notepad++。
+将所有 .txt 文件的默认打开方式设置为 Notepad++。
 
-将声音方案设置为“无声”。
+将系统声音方案设置为“无声”。
 
-在通知管理中关闭所有通知。
+关闭所有系统通知。
 
-在“系统属性 → 高级 → 性能”设置中选择“调整为最佳外观”，并取消勾选“在最大化和最小化时显示窗口动画”。
+在“系统属性 → 高级 → 性能”中选择“调整为最佳外观”，并取消勾选“最大化和最小化窗口时显示动画”。
 
 在“Windows 安全中心 → 病毒和威胁防护 → 排除项”中添加 D:\ 目录。
 
@@ -158,32 +159,34 @@ net user administrator /active:yes
 
 根据个人使用习惯调整任务栏设置。
 
-可选地，将计算机名修改为 Xu-Chiheng。
+可根据需要将计算机名称修改为 Xu-Chiheng。
 
-在电源选项中禁用休眠，并禁用自动关闭显示器。在“处理器电源管理”中，将“最小处理器状态”修改为 100%（默认值为 5%）。
+在电源选项中禁用休眠（Hibernate），禁用自动关闭显示器，并在“处理器电源管理”中将“最小处理器状态”由默认的 5% 调整为 100%。
 
-将 v2rayN 快捷方式发送到桌面，并启动 v2rayN，设置为开机自动启动。
+将 v2rayN 快捷方式发送至桌面，启动 v2rayN，并配置为开机自动启动。
 
-将 Beyond Compare 的快捷方式发送到桌面。
+将 Beyond Compare 快捷方式发送至桌面。
 
-设置环境变量 CYGWIN_DIR、MSYS2_DIR、VS_DIR、HOME、DATA_DIR。在初始安装阶段，将 HOME 设置为 E:\Note（必须为实际目录，而不是符号链接），以避免污染 %USERPROFILE%（C:\Users\Administrator）。从 GHOST 恢复系统之后，需要将 HOME 设置为 %USERPROFILE%，并建立符号链接 E:\Note → %USERPROFILE%。
+配置以下环境变量：CYGWIN_DIR、MSYS2_DIR、VS_DIR、HOME、DATA_DIR。
 
-在启用 Hyper-V 之前，请确保已在 BIOS/UEFI 中开启 CPU 虚拟化功能（Intel VT-x / AMD-V）。
+启用 Hyper-V 前，请确认已在 BIOS/UEFI 中开启 CPU 硬件虚拟化功能（Intel VT-x 或 AMD-V）。
 
 在“控制面板 → 程序和功能 → 启用或关闭 Windows 功能”中，禁用 Internet Explorer 11，并启用 Hyper-V。
 
-重启进入 WinPE 环境，并使用 GHOST 备份系统。
+安装 WinPE（微PE工具箱），使启动菜单支持选择启动 Windows 10 或 WinPE。
 
-重新启动进入 Windows 10 后，计算 GHOST 镜像文件的 SHA512 校验值，并将该文件复制到移动硬盘。
-
-安装 Office 2019，并使用 KMSoffline（或 KMS 的 AAct Network → Office Activation）激活 Office 2019。
-
-安装以下软件，并将快捷方式发送到桌面：VLC media player，FileZilla，WinSCP，百度网盘，迅雷，qBittorrent。
-
-安装 360 安全卫士，执行系统体检、病毒查杀、系统修复、系统优化以及系统清理操作。
+安装 360 安全卫士，并反复执行“系统体检”“木马查杀”“电脑清理”“系统修复”“优化加速”等功能，直至无可优化项目。
 
 卸载 360 安全卫士。
 
-重启进入 WinPE 环境，并使用 GHOST 再次备份系统。
+重启进入 WinPE（微PE工具箱）环境，手动启动 Symantec GHOST，执行 Local → Disk → To Image，将系统备份为 0.GHO。备份镜像应包含 ESP 分区、MSR 分区及 NTFS 格式的 C: 系统分区。
 
-重新启动进入 Windows 10 后，计算 GHOST 镜像文件的 SHA512 校验值，并将该文件复制到移动硬盘。
+重新启动进入 Windows 10 后，计算 0.GHO 文件的 SHA-512 校验值，并将该镜像文件备份至多个存储设备（包括移动硬盘）。
+
+安装 Office 2019，并使用 KMSoffline（或 KMS 的 AAct Network → Office Activation 功能）完成 Office 2019 激活。
+
+安装以下软件，并将快捷方式发送至桌面：FileZilla、WinSCP、百度网盘、迅雷、qBittorrent。
+
+重启进入 WinPE（微PE工具箱）环境，手动启动 Symantec GHOST，执行 Local → Disk → To Image，将系统备份为 1.GHO。备份镜像应包含 ESP 分区、MSR 分区及 NTFS 格式的 C: 系统分区。
+
+重新启动进入 Windows 10 后，计算 1.GHO 文件的 SHA-512 校验值，并将该镜像文件备份至多个存储设备（包括移动硬盘）。

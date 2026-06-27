@@ -4,8 +4,8 @@
 
 @REM Visual Studio 2026 Enterprise
 @REM https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-history
-@REM Stable	18.3.3	March 10, 2026
+@REM Stable	18.7.2	June 23, 2026
 @start mintty.exe --exec bash -i -c ^
 'time_command windows_download_executable_from_url_and_execute vs2026_enterprise.exe ^
-https://download.visualstudio.microsoft.com/download/pr/c7f9c40d-5956-4fa0-bd04-b866c2461198/0429e4accf8513ee5bf3955d4aaf6bf833d468cbeebb103536c561f0e17c27c5/vs_Enterprise.exe ^
+https://download.visualstudio.microsoft.com/download/pr/4c1645e2-fb0d-4889-a6b9-3fb6fd3a782f/a3e67e8b44848042bf6c82130772e2089f3aa18dc3257de97ed6a9e2b69d3916/vs_Enterprise.exe ^
 --layout vs2026 --all --arch all --lang en-US; read;'

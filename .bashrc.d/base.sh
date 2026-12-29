@@ -230,16 +230,19 @@ set_bash_PS1_for_terminal_emulator_at_bash_startup() {
 	local host_os="$(print_host_os_of_host_triple)"
 	local system="${host_os}"
 	case "${HOST_TRIPLE}" in
-		*-cygwin )
-			# cygwin1.dll
+		*-cygwin | *-msys )
+			# cygwin1.dll or msys-2.0.dll
 			if [ -v VSINSTALLDIR ]; then
-				system+="_Cygwin"
-			fi
-			;;
-		*-msys )
-			# msys-2.0.dll
-			if [ -v VSINSTALLDIR ]; then
-				system+="_Msys"
+				case "${HOST_TRIPLE}" in
+					*-cygwin )
+						# cygwin1.dll
+						system+="_Cygwin"
+						;;
+					*-msys )
+						# msys-2.0.dll
+						system+="_Msys"
+						;;
+				esac
 			fi
 			;;
 	esac
@@ -551,14 +554,14 @@ ssh-agent_is_ok() {
 
 print_packages_dir_of_host_triple() {
 	local host_os="$(print_host_os_of_host_triple)"
-	case "${HOST_TRIPLE}" in
-		*-cygwin | *-msys | *-mingw*  )
-			echo "$(cygpath -u 'D:\_'"${host_os,,}")"
-			;;
-		* )
-			echo "/mnt/work/_${host_os,,}"
-			;;
-	esac
+	if host_triple_is_windows; then
+		echo "$(cygpath -u 'D:\_'"${host_os,,}")"
+	elif host_triple_is_linux; then
+		echo "/mnt/work/_${host_os,,}"
+	else
+		echo "Unsupported OS"
+		return 1
+	fi
 }
 
 # https://stackoverflow.com/questions/1527049/how-can-i-join-elements-of-a-bash-array-into-a-delimited-string

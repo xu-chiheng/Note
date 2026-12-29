@@ -371,6 +371,9 @@ git_repo_url_of_package() {
 		mingw )
 			echo "https://git.code.sf.net/p/mingw-w64/mingw-w64"
 			;;
+		ucrt )
+			echo "https://github.com/huangqinjin/ucrt.git"
+			;;
 		musl )
 			echo "git://git.musl-libc.org/musl"
 			;;
@@ -443,6 +446,19 @@ git_repo_url_of_package() {
 		virtualbox )
 			echo "https://github.com/VirtualBox/virtualbox.git"
 			# echo "git@github.com:VirtualBox/virtualbox.git"
+			;;
+		# nt )
+		# 	Microsoft leaked source code archive_2020-09-24    nt5src.7z - 2.37 GB
+		# 	https://www.limetorrents.fun/Microsoft-leaked-source-code-archive%202020-09-24-torrent-15247398.html
+		# 	;;
+		reactos )
+			echo "https://github.com/reactos/reactos.git"
+			;;
+		pocketnt )
+			echo "https://github.com/everettjf/PocketNT.git"
+			;;
+		idroid )
+			echo "https://github.com/tiann/iDroid.git"
 			;;
 		* )
 			echo "unknown package : ${package}"

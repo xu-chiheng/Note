@@ -110,7 +110,7 @@ check_compiler_linker_build_type_and_set_compiler_flags() {
 			# x86-64-v4: AVX512F, AVX512BW, AVX512CD, AVX512DQ, AVX512VL
 
 			# only GCC 11+ and Clang 12+ support this
-			# local cpu_arch_flags=( -march=x86-64-v3 )
+			# local _cpu_arch_flags+=( -march=x86-64-v3 )
 			_cpu_arch_flags+=( -march=x86-64 )
 			;;
 	esac

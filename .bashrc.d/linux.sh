@@ -24,40 +24,178 @@ linux_xray_uuid_generate() {
 	cat '/proc/sys/kernel/random/uuid'
 }
 
-linux_uninstall_firewall() {
-	echo "Attempting to uninstall common firewall tools..."
+
+# Update package repositories
+linux_update_system() {
 	if check_command_existence apt; then
-		echo "Detected APT-based system (Debian/Ubuntu)"
-		apt remove -y iptables firewalld ufw nftables
+		apt update
 	elif check_command_existence dnf; then
-		echo "Detected DNF-based system (Fedora/RHEL)"
-		dnf remove -y iptables firewalld ufw nftables
+		dnf makecache --refresh
 	elif check_command_existence pacman; then
-		echo "Detected Pacman-based system (Arch/Manjaro)"
-		pacman -Rns --noconfirm iptables firewalld ufw nftables
+		true
+		# Do not run -Sy alone to avoid partial upgrades; linux_upgrade_system runs -Syu
+		# echo "Warning: Avoid partial upgrades on Arch Linux."
+		# pacman -Sy
+	elif check_command_existence zypper; then
+		zypper refresh
+	elif check_command_existence apk; then
+		apk update
+	elif check_command_existence xbps-install; then
+		xbps-install -S
 	else
 		echo "Unsupported package manager"
 		return 1
 	fi
-	echo "Firewall tools uninstalled successfully."
 }
 
-linux_install_server_tools() {
-	echo "Installing basic server tools..."
+# Upgrade installed packages
+linux_upgrade_system() {
 	if check_command_existence apt; then
-		echo "Detected APT-based system (Debian/Ubuntu)"
-		apt install -y tar socat openssl iproute2
+		apt upgrade -y
 	elif check_command_existence dnf; then
-		echo "Detected DNF-based system (Fedora/RHEL)"
-		dnf install -y tar socat openssl iproute
+		dnf upgrade -y
 	elif check_command_existence pacman; then
-		echo "Detected Pacman-based system (Arch/Manjaro)"
-		pacman -Syu --noconfirm tar socat openssl iproute2
+		pacman -Syu --noconfirm
+	elif check_command_existence zypper; then
+		zypper --non-interactive update
+	elif check_command_existence apk; then
+		apk upgrade
+	elif check_command_existence xbps-install; then
+		xbps-install -Su
 	else
 		echo "Unsupported package manager"
 		return 1
 	fi
-	echo "Basic server tools installed successfully."
+}
+
+# Check whether a package exists in repositories
+linux_is_package_available() {
+	local package="$1"
+	if check_command_existence apt; then
+		# apt-cache show "${package}" >/dev/null 2>&1
+		LC_ALL=C apt-cache policy "${package}" 2>/dev/null | grep -qE 'Candidate: [^ (]'
+	elif check_command_existence dnf; then
+		dnf repoquery --available --qf '%{name}\n' "${package}" 2>/dev/null | grep -Fxq "${package}"
+	elif check_command_existence pacman; then
+		pacman -Si "${package}" >/dev/null 2>&1
+	elif check_command_existence zypper; then
+		zypper --non-interactive search --match-exact --type package "${package}" 2>/dev/null | grep -qF "${package}"
+	elif check_command_existence apk; then
+		apk search -qe "${package}" 2>/dev/null | grep -Fxq "${package}"
+	elif check_command_existence xbps-query; then
+		xbps-query -R -p pkgver "${package}" >/dev/null 2>&1
+	else
+		return 1
+	fi
+}
+
+# Check whether a package is installed
+linux_is_package_installed() {
+	local package="$1"
+	if check_command_existence apt; then
+		dpkg-query -W -f='${db:Status-Status}' "${package}" 2>/dev/null | grep -qx installed
+	elif check_command_existence dnf || check_command_existence zypper; then
+		rpm -q "${package}" >/dev/null 2>&1
+	elif check_command_existence pacman; then
+		pacman -Q "${package}" >/dev/null 2>&1
+	elif check_command_existence apk; then
+		apk info -e "${package}" >/dev/null 2>&1
+	elif check_command_existence xbps-install; then
+		xbps-query -p pkgver "${package}" >/dev/null 2>&1
+	else
+		return 1
+	fi
+}
+
+# Install packages
+linux_install_packages() {
+	if [[ $# -eq 0 ]]; then
+		echo "No packages specified"
+		return 1
+	fi
+
+	local packages=()
+	local package
+
+	for package in "$@"; do
+		if linux_is_package_available "${package}"; then
+			packages+=("${package}")
+		else
+			echo "Skipping unavailable package: ${package}"
+		fi
+	done
+
+	if [[ ${#packages[@]} -eq 0 ]]; then
+		echo "No available packages to install"
+		return 0
+	fi
+
+	if check_command_existence apt; then
+		apt install -y "${packages[@]}"
+	elif check_command_existence dnf; then
+		dnf install -y "${packages[@]}"
+	elif check_command_existence pacman; then
+		pacman -S --needed --noconfirm "${packages[@]}"
+	elif check_command_existence zypper; then
+		zypper --non-interactive install "${packages[@]}"
+	elif check_command_existence apk; then
+		apk add "${packages[@]}"
+	elif check_command_existence xbps-install; then
+		xbps-install -y "${packages[@]}"
+	else
+		echo "Unsupported package manager"
+		return 1
+	fi
+}
+
+# Uninstall packages
+linux_uninstall_packages() {
+	if [[ $# -eq 0 ]]; then
+		echo "No packages specified"
+		return 1
+	fi
+
+	local packages=()
+	local package
+
+	for package in "$@"; do
+		if linux_is_package_installed "${package}"; then
+			packages+=("${package}")
+		else
+			echo "Skipping uninstalled package: ${package}"
+		fi
+	done
+
+	if [[ ${#packages[@]} -eq 0 ]]; then
+		return 0
+	fi
+
+	if check_command_existence apt; then
+		apt remove -y "${packages[@]}"
+	elif check_command_existence dnf; then
+		dnf remove -y "${packages[@]}"
+	elif check_command_existence pacman; then
+		pacman -Rns --noconfirm "${packages[@]}"
+	elif check_command_existence zypper; then
+		zypper --non-interactive remove "${packages[@]}"
+	elif check_command_existence apk; then
+		apk del "${packages[@]}"
+	elif check_command_existence xbps-install; then
+		xbps-remove -y "${packages[@]}"
+	else
+		echo "Unsupported package manager"
+		return 1
+	fi
+}
+
+# Uninstall firewall packages
+linux_uninstall_firewall() {
+	linux_uninstall_packages iptables firewalld ufw nftables
+}
+
+# Install basic server tools
+linux_install_server_tools() {
+	linux_install_packages tar socat openssl iproute2 iproute
 }
 
 linux_configure_sshd_keepalive() {

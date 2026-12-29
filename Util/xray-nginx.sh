@@ -379,21 +379,7 @@ putCert() {
 
 # https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/
 installNginx() {
-	echo "Attempting to install Nginx..."
-	if check_command_existence apt; then
-		echo "Detected APT-based system (Debian/Ubuntu)"
-		time_command apt install -y nginx
-	elif check_command_existence dnf; then
-		echo "Detected DNF-based system (Fedora/RedHat/CentOS)"
-		time_command dnf install -y nginx
-	elif check_command_existence pacman; then
-		echo "Detected Pacman-based system (Arch/Manjaro)"
-		time_command pacman -Sy --noconfirm nginx
-	else
-		echo "Unsupported package manager"
-		return 1
-	fi
-	echo "Nginx installation completed."
+	linux_install_packages nginx
 }
 
 # On Ubuntu, Nginx reinstalled after an uninstall, miss the "/etc/nginx/nginx.conf" file
@@ -414,21 +400,7 @@ installNginx() {
 # root@server0:~#
 
 uninstallNginx() {
-	echo "Attempting to uninstall Nginx..."
-	if check_command_existence apt; then
-		echo "Detected APT-based system (Debian/Ubuntu)"
-		time_command apt remove -y nginx
-	elif check_command_existence dnf; then
-		echo "Detected DNF-based system (Fedora/RedHat/CentOS)"
-		time_command dnf remove -y nginx
-	elif check_command_existence pacman; then
-		echo "Detected Pacman-based system (Arch/Manjaro)"
-		time_command pacman -Rns --noconfirm nginx
-	else
-		echo "Unsupported package manager"
-		return 1
-	fi
-	echo "Nginx uninstallation completed."
+	linux_uninstall_packages nginx
 }
 
 configNginx() {

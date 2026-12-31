@@ -1087,7 +1087,7 @@ print_essential_files_for_basic_setup() {
 		.ssh/{.gitignore,README.txt,config} .gnupg/{.gitignore,README.txt,gpg.conf,gpg-agent.conf} .config/{.gitignore,git/gitk} __clean_or_hide.cmd
 
 		'~shortcuts~'/{_______bash-command-prompt,____pc_{hibernate,lock_sceen,sync_data,sync_time},___Google_Chrome____,___Microsoft_Edge____,\
-_Notepad++,_Source_Insight_{3.5,4.0},_Code_{cygwin,mingw_{ucrt,vcrt},msys,vs_{cygwin,msys}},\
+_Notepad++,_Source_Insight_{3.5,4.0},_Code_{cygwin,mingw_ucrt,msys,vs_{cygwin,msys}},\
 A_{,Note{,_~git-tools~_{cygwin,msys},_Tool}},shortcuts}.cmd
 
 		'~shortcuts_'/{code,editor,file-explorer,google-chrome,mozilla-firefox,Note{,_{~git-tools~_linux,Tool}},shortcuts,sync,task-manager,terminal}.sh
@@ -1113,7 +1113,7 @@ print_essential_files_for_tool_setup() {
 		Tool/{README.txt,.gitignore,clean.sh,_doc}
 		Tool/build-{llvm{,_vs},cross-gcc{,2},binutils,gcc,gdb,qemu,cmake{,_vs},python,git,openssh,gnupg,cygwin}.sh
 		Tool/_patch/{bash,binutils,cmake,gcc,gdb,llvm,make,mintty,konsole,qemu,python,git,openssh,gnupg,cygwin}
-		Tool/{linux.sh,{cygwin,msys,mingw_{ucrt,vcrt},vs_{cygwin,msys}}.cmd}
+		Tool/{linux.sh,{cygwin,msys,mingw_ucrt,vs_{cygwin,msys}}.cmd}
 	)
 	print_array_elements_no_tab "${paths[@]}"
 }

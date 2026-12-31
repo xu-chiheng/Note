@@ -30,7 +30,58 @@
 # run this command twice
 # pacman -Syuu --noconfirm
 
+msys2_set_fastest_mirror() {
+	local mirror="https://mirrors.tuna.tsinghua.edu.cn/msys2"
+
+	cat > /etc/pacman.d/mirrorlist.mingw <<EOF
+Server = ${mirror}/mingw/\$repo/
+EOF
+
+	cat > /etc/pacman.d/mirrorlist.msys <<EOF
+Server = ${mirror}/msys/\$arch/
+EOF
+
+	cat /etc/pacman.d/mirrorlist.mingw \
+	&& cat /etc/pacman.d/mirrorlist.msys
+}
+
+# https://www.msys2.org/docs/updating
+msys2_recovery_procedure() {
+	pacman-key --init \
+	&& pacman-key --populate msys2 \
+	&& pacman-key --refresh-keys \
+	&& pacman -Sy --noconfirm msys2-keyring \
+	&& pacman -Syu --noconfirm
+}
+
+msys2_update_and_upgrade_system() {
+	pacman -Syyu --noconfirm
+}
+
+msys2_check_packages_are_available() {
+	local package
+
+	for package in "$@"; do
+		if ! pacman -Si "${package}" >/dev/null 2>&1 \
+			&& ! pacman -Sg "${package}" >/dev/null 2>&1; then
+			echo "Package or group not found: ${package}"
+			return 1
+		fi
+	done
+
+	return 0
+}
+
+msys2_download_packages() {
+	pacman -S --needed --noconfirm --verbose "$@" --downloadonly
+}
+
+msys2_install_packages() {
+	pacman -S --needed --noconfirm --verbose "$@"
+}
+
 msys2_update_and_backup() {
+
 	local current_datetime="$(print_current_datetime)"
 
 	{
@@ -41,64 +92,62 @@ msys2_update_and_backup() {
 			sys-utils
 			compression
 			editors
-			VCS
+			git
 			expect
 			python
 			ninja
 			python-setuptools
 		)
 
-		local mingw_vcrt_packages=(
-			# msvcrt.dll
-
-			mingw-w64-x86_64-toolchain
-
-			mingw-w64-x86_64-clang
-			mingw-w64-x86_64-clang-analyzer
-			mingw-w64-x86_64-clang-tools-extra
-
-			# LLVM build requirements
-			mingw-w64-x86_64-cmake
-			mingw-w64-x86_64-libxml2
-
-			# QEMU build requirements
-			# https://wiki.qemu.org/Hosts/W32#Native_builds_with_MSYS2
-			mingw-w64-x86_64-glib2
-			mingw-w64-x86_64-pixman
-			mingw-w64-x86_64-gtk3
-			mingw-w64-x86_64-SDL2
-			mingw-w64-x86_64-libslirp
-
-			mingw-w64-x86_64-astyle
-			mingw-w64-x86_64-connect
-		)
-
-
 		local mingw_ucrt_packages=(
 			# ucrtbase.dll
 
+			mingw-w64-ucrt-x86_64-toolchain
+
+			mingw-w64-ucrt-x86_64-clang
+			mingw-w64-ucrt-x86_64-clang-analyzer
+			mingw-w64-ucrt-x86_64-clang-tools-extra
+
+			# LLVM build requirements
+			mingw-w64-ucrt-x86_64-cmake
+			mingw-w64-ucrt-x86_64-libxml2
+
+			# QEMU build requirements
+			# https://wiki.qemu.org/Hosts/W32#Native_builds_with_MSYS2
+			mingw-w64-ucrt-x86_64-sdl2-compat
+			mingw-w64-ucrt-x86_64-sdl2-gfx
+			mingw-w64-ucrt-x86_64-sdl2-image
+			mingw-w64-ucrt-x86_64-sdl2-mixer
+			mingw-w64-ucrt-x86_64-sdl2-net
+			mingw-w64-ucrt-x86_64-sdl2-pango
+			mingw-w64-ucrt-x86_64-sdl2-sound
+			mingw-w64-ucrt-x86_64-sdl2-ttf
+
+			mingw-w64-ucrt-x86_64-glib2
+			mingw-w64-ucrt-x86_64-pixman
+			mingw-w64-ucrt-x86_64-gtk3
+			mingw-w64-ucrt-x86_64-libslirp
+			mingw-w64-ucrt-x86_64-astyle
+			mingw-w64-ucrt-x86_64-connect
 		)
 
-		local package
-		for package in "${mingw_vcrt_packages[@]}"; do
-			mingw_ucrt_packages+=( "$(echo "${package}" | sed -E -e 's/^(mingw-w64)-(x86_64-.*)$/\1-ucrt-\2/g' )" )
-		done
-
-		local all_packages=(
+		local packages=(
 			"${msys_packages[@]}"
-			"${mingw_vcrt_packages[@]}"
 			"${mingw_ucrt_packages[@]}"
 		)
-		echo "packages :"
-		print_array_elements "${all_packages[@]}"
 
 		local msys_root_parent_dir="$(cd "$(cygpath -m "${MSYS2_DIR}")/.." && pwd)"
 		local msys_root_base_name="$(basename "$(cygpath -m "${MSYS2_DIR}")")"
 		local msys_tarball_name="${msys_root_base_name}-${current_datetime}.tar"
 
-		pacman -Syuu --noconfirm \
-		&& time_command pacman -S --needed --noconfirm --verbose "${all_packages[@]}" --downloadonly \
-		&& time_command pacman -S --needed --noconfirm --verbose "${all_packages[@]}" \
+		time_command msys2_set_fastest_mirror \
+		&& time_command msys2_recovery_procedure \
+		&& time_command msys2_update_and_upgrade_system \
+		&& echo "packages :" \
+		&& print_array_elements "${packages[@]}" \
+		&& time_command msys2_check_packages_are_available "${packages[@]}" \
+		&& time_command msys2_download_packages "${packages[@]}" \
+		&& time_command msys2_install_packages "${packages[@]}" \
 		&& { echo_command pushd "${msys_root_parent_dir}" \
 			&& time_command tar -cf "${msys_tarball_name}" "${msys_root_base_name}" \
 			&& time_command xz_compress "${msys_tarball_name}" \

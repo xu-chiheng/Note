@@ -478,7 +478,7 @@ check_dir_maybe_clone_from_url() {
 		echo git clone "${git_repo_url}" "${package}"
 		echo git clone --no-checkout "${git_repo_url}" "${package}"
 		echo "patches in $(pwd)/_patch/${package} need to be applied manually to ${package}."
-		exit
+		return 1
 	fi
 }
 

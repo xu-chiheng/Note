@@ -41,6 +41,9 @@
 # 2023 LLVM Dev Mtg - Understanding the LLVM build
 # https://www.youtube.com/watch?v=Dnubzx8-E1M
 
+# 2026 LLVM Dev Mtg - Roadmap for the LLVM Build
+# https://www.youtube.com/watch?v=5mpo3MEftjw
+
 build() {
 	local current_datetime="$(print_current_datetime)"
 	local package="llvm"

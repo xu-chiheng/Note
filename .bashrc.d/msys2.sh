@@ -32,6 +32,11 @@
 
 msys2_set_fastest_mirror() {
 	local mirror="https://mirrors.tuna.tsinghua.edu.cn/msys2"
+	# local mirror="https://mirrors.ustc.edu.cn/msys2"
+	# local mirror="https://mirrors.aliyun.com/msys2"
+	# local mirror="https://mirrors.zju.edu.cn/msys2"
+	# local mirror="https://mirrors.huaweicloud.com/msys2"
+	# local mirror="https://mirrors.sjtug.sjtu.edu.cn/msys2"
 
 	cat > /etc/pacman.d/mirrorlist.mingw <<EOF
 Server = ${mirror}/mingw/\$repo/

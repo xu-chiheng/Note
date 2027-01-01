@@ -1084,7 +1084,7 @@ ssh_remove_known_hosts_file() {
 print_essential_files_for_basic_setup() {
 	local paths=(
 		README.txt '~git-tools~' .gitattributes .gitconfig .gitignore .bash_profile .curlrc .minttyrc .wgetrc .bashrc .bashrc.d config.guess editor.sh
-		.ssh/{.gitignore,README.txt,config} .gnupg/{.gitignore,README.txt,gpg.conf,gpg-agent.conf} .config/{.gitignore,git/gitk} __clean_or_hide.cmd
+		.ssh/{.gitignore,README.txt,config} .gnupg/{.gitignore,README.txt,gpg.conf,gpg-agent.conf} .config/{.gitignore,git/{gitk,README.txt}} __clean_or_hide.cmd
 
 		'~shortcuts~'/{_______bash-command-prompt,____pc_{hibernate,lock_sceen,sync_data,sync_time},___Google_Chrome____,___Microsoft_Edge____,\
 _Notepad++,_Source_Insight_{3.5,4.0},_Code_{cygwin,mingw_ucrt,msys,vs_{cygwin,msys}},\

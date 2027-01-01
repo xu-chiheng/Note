@@ -450,6 +450,8 @@ git_repo_url_of_package() {
 		# nt )
 		# 	Microsoft leaked source code archive_2020-09-24    nt5src.7z - 2.37 GB
 		# 	https://www.limetorrents.fun/Microsoft-leaked-source-code-archive%202020-09-24-torrent-15247398.html
+		# 	https://itorrents.net/torrent/3D8B16242B56A3AAFB8DA7B5FC83EF993EBCF35B.torrent
+		# 	magnet:?xt=urn:btih:3D8B16242B56A3AAFB8DA7B5FC83EF993EBCF35B
 		# 	;;
 		reactos )
 			echo "https://github.com/reactos/reactos.git"

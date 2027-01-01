@@ -93,6 +93,7 @@ msys2_update_and_backup() {
 			compression
 			editors
 			git
+			gitk
 			expect
 			python
 			ninja

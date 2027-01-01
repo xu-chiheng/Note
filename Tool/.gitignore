@@ -32,13 +32,16 @@
 /ipxe
 /wimboot
 /shim
-/nt
 /linux
 /xnu
 /netbsd
 /openbsd
 /freebsd
 /virtualbox
+/nt
+/reactos
+/pocketnt
+/idroid
 /*-build
 /*-install
 /*.xz
